@@ -190,8 +190,8 @@
             </div>
 
             <!-- COLONNE DROITE : INFOS, AUDIO & COMMENTAIRES -->
-            <div class="md:w-2/5 p-3 sm:p-6 flex flex-col flex-1 min-h-0 overflow-y-auto bg-artCard border-t md:border-t-0 md:border-l border-white/10">
-                <div class="flex flex-col flex-1 min-h-0 space-y-3 sm:space-y-4">
+            <div class="md:w-2/5 p-3 sm:p-6 flex flex-col flex-1 min-h-0 overflow-hidden bg-artCard border-t md:border-t-0 md:border-l border-white/10">
+                <div class="flex flex-col flex-1 min-h-0 space-y-2.5 sm:space-y-4 overflow-hidden">
                     <div class="shrink-0">
                         <span id="modalClasse" class="inline-block px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider bg-artGold/20 text-artGold rounded mb-1"></span>
                         <h3 id="modalTitle" class="font-serif text-lg sm:text-2xl font-bold text-white mb-0.5"></h3>
@@ -199,8 +199,8 @@
                     </div>
 
                     <!-- LECTEUR AUDIO -->
-                    <div id="audioContainer" class="shrink-0 bg-black/40 border border-white/10 rounded-lg p-2.5 sm:p-3">
-                        <div class="flex items-center justify-between mb-1.5">
+                    <div id="audioContainer" class="shrink-0 bg-black/40 border border-white/10 rounded-lg p-2 sm:p-3">
+                        <div class="flex items-center justify-between mb-1">
                             <span class="text-[10px] uppercase tracking-wider text-zinc-400">Univers Sonore</span>
                             <div id="audioWave" class="flex items-end gap-1 h-4 opacity-40">
                                 <span class="bar w-1 bg-artGold" style="animation-delay: 0.1s"></span>
@@ -213,19 +213,19 @@
                     </div>
                     <p id="noAudioMsg" class="hidden shrink-0 text-xs text-zinc-500 italic">Aucune création sonore pour cette œuvre.</p>
 
-                    <!-- LISTE DES COMMENTAIRES (DYNAMIQUE SUR TOUTE LA HAUTEUR DISPONIBLE) -->
-                    <div class="border-t border-white/10 pt-2.5 sm:pt-3 flex flex-col flex-1 min-h-0">
+                    <!-- LISTE DES COMMENTAIRES (DÉFILEMENT STRICTEMENT CONTAINÉ) -->
+                    <div class="border-t border-white/10 pt-2 sm:pt-3 flex flex-col flex-1 min-h-0 overflow-hidden">
                         <h4 class="shrink-0 text-xs font-semibold uppercase tracking-wider text-artGold mb-2 flex items-center gap-1.5">
                             💬 Impressions des visiteurs
                         </h4>
-                        <div id="commentsList" class="space-y-2 flex-1 min-h-[90px] overflow-y-auto pr-1">
+                        <div id="commentsList" class="space-y-2 flex-1 min-h-0 overflow-y-auto pr-1 pb-2">
                             <p class="text-xs text-zinc-500 italic">Soyez le premier à laisser une impression !</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- FORMULAIRE DE COMMENTAIRE (TOUJOURS VISIBLE EN BAS) -->
-                <div class="shrink-0 border-t border-white/10 pt-2.5 sm:pt-3 mt-2.5 sm:mt-3">
+                <!-- FORMULAIRE DE COMMENTAIRE (FOND OPAQUE, TOUJOURS VISIBLE EN BAS) -->
+                <div class="shrink-0 relative z-10 bg-artCard border-t border-white/10 pt-2.5 sm:pt-3 mt-2 sm:mt-3">
                     <h4 class="text-xs font-semibold text-white mb-1.5">Laisser une impression positive</h4>
                     <form id="commentForm" onsubmit="submitComment(event)" class="space-y-1.5 sm:space-y-2">
                         <input type="hidden" id="artworkId">
